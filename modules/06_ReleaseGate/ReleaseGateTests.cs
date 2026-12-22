@@ -12,6 +12,7 @@ public sealed class ReleaseGateTests
         var after = await Runner.RunAsync(model, Candidate, Data.Cases);
 
         int wins = 0, losses = 0;
+        var reasons = new List<string>();
         TestContext.Out.WriteLine($"{"case",-16}{Baseline,-7}{Candidate,-7}");
         foreach (var (old, @new) in before.Zip(after))
         {
@@ -19,8 +20,10 @@ public sealed class ReleaseGateTests
             if (!was && now) wins++;
             if (was && !now) losses++;
             TestContext.Out.WriteLine($"{old.Case.Id,-16}{Word(was),-7}{Word(now),-7}{(was == now ? "" : now ? "fixed" : "BROKEN")}");
+            if (!now) reasons.Add($"{old.Case.Id}: {string.Join("; ", CaseGrader.Grade(@new.Case, @new.Run).Where(c => !c.Passed).Select(c => c.Detail))}\n  Answer: {@new.Run.Answer}");
         }
 
+        TestContext.Out.WriteLine($"\nWhy {Candidate} fails:\n{string.Join("\n", reasons)}");
         TestContext.Out.WriteLine($"\n{Baseline}: {Stats.Rate(before.Count(r => CaseGrader.Passes(r.Case, r.Run)), before.Count)}");
         TestContext.Out.WriteLine($"{Candidate}: {Stats.Rate(after.Count(r => CaseGrader.Passes(r.Case, r.Run)), after.Count)}");
         TestContext.Out.WriteLine($"Fixed {wins}, broken {losses}. If both were equally good, a split this uneven "

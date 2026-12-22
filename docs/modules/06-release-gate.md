@@ -40,10 +40,15 @@ v2: 10/12 = 83% (95% interval 55-95%)
 Fixed 6, broken 2. If both were equally good, a split this uneven would happen in 29% of comparisons.
 ```
 
+Above the totals, the output also lists why each remaining task fails, with the agent's answer. Read those before you trust the numbers.
+
 From 50% to 83%, that looks like a clear win. Two details say otherwise:
 
 - **It broke two things that worked.** The average hides that.
 - **It could still be luck.** 29% is far too high to rule out chance. With 12 tasks you can only prove big differences.
+
+{: .note }
+> With `gpt-4o-mini`, v1 and v2 both passed about two thirds of 60 trials. The average did not move, although v2 fixed the large refund and broke the simple one.
 
 Comparing task by task is stronger than comparing two averages, because both versions face the same difficulty.
 

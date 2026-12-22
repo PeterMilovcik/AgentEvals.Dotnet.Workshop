@@ -21,10 +21,12 @@ public sealed class JudgeTheJudgeTests
         var chat = new ChatConfiguration(await Models.JudgeAsync());
         int caught = 0, bad = 0, accepted = 0, good = 0;
 
-        foreach (var item in Data.LabelledAnswers.Where(a => a.Split == split))
+        var results = await Runner.MapAsync(Data.LabelledAnswers.Where(a => a.Split == split), async item =>
+            (item, await judge.EvaluateAsync(new ChatMessage(ChatRole.User, item.Question),
+                new ChatResponse(new ChatMessage(ChatRole.Assistant, item.Answer)), chat)));
+
+        foreach (var (item, result) in results)
         {
-            var result = await judge.EvaluateAsync(new ChatMessage(ChatRole.User, item.Question),
-                new ChatResponse(new ChatMessage(ChatRole.Assistant, item.Answer)), chat);
             var metric = result.Get<BooleanMetric>(PolicyJudge.MetricName);
             Assert.That(metric.Value, Is.Not.Null, $"No verdict for {item.Id}: {string.Join("; ", metric.Diagnostics?.Select(d => d.Message) ?? [])}");
             bool verdict = metric.Value!.Value;

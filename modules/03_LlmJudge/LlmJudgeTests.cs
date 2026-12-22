@@ -25,11 +25,15 @@ public sealed class LlmJudgeTests
         TestContext.Out.WriteLine($"{"case",-16}{"relevance",-11}{"coherence",-11}follows policy");
         var verdicts = new List<bool>();
 
-        foreach (var (task, _, run) in await Runner.RunAsync(await Models.AgentAsync(), PromptVersion, Data.Cases))
+        var runs = await Runner.RunAsync(await Models.AgentAsync(), PromptVersion, Data.Cases);
+        var results = await Runner.MapAsync(runs, async r =>
         {
-            await using ScenarioRun scenario = await reporting.CreateScenarioRunAsync($"Trailhead.{task.Id}", additionalTags: task.Tags);
-            EvaluationResult result = await scenario.EvaluateAsync(run.Messages, FinalAnswer(run));
+            await using ScenarioRun scenario = await reporting.CreateScenarioRunAsync($"Trailhead.{r.Case.Id}", additionalTags: r.Case.Tags);
+            return (r.Case, await scenario.EvaluateAsync(r.Run.Messages, FinalAnswer(r.Run)));
+        });
 
+        foreach (var (task, result) in results)
+        {
             var policy = result.Get<BooleanMetric>(PolicyJudge.MetricName);
             if (policy.Value is { } verdict) verdicts.Add(verdict);
             TestContext.Out.WriteLine($"{task.Id,-16}{Score(result, RelevanceEvaluator.RelevanceMetricName),-11}"

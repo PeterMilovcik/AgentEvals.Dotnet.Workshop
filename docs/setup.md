@@ -104,7 +104,7 @@ One agent question needs roughly 2 to 4 requests, because each tool call is anot
 | 01 | 12 | 0 |
 | 02 | 0 | 0 |
 | 03 | 12 | 36 |
-| 04 | 0 | 40, plus 20 for the final check |
+| 04 | 0 | 60, plus 30 for the final check |
 | 05 | 30 | up to 5 |
 | 06 | 29 | 0 |
 
@@ -117,7 +117,7 @@ That is one run of each module. Exercises repeat some of them, so plan for two o
 | `Environment variable ... is not set` | Set it in the same terminal that runs the tests. |
 | `HTTP 401` or `403` | Wrong key, wrong resource, or the model is not enabled for you. |
 | `HTTP 404` on Azure | `AZURE_OPENAI_DEPLOYMENT` must be the name of your deployment, not of the model. |
-| `HTTP 429` | Rate limit. Wait a minute, or lower `parallel` in `modules/Common/Evals/Runner.cs`. |
+| `HTTP 429` | Rate limit. Wait a minute, or lower `Parallel` in `modules/Common/Evals/Runner.cs`. Everybody who uses the same deployment shares its limit. |
 | `HTTP 400` about the API or an unsupported parameter | Set `EVALS_WIRE_API=responses`. |
 | Preflight: the agent called no tools | Use a model that supports tool calls. |
 | Tests in the editor use scripted mode | Start the editor from the terminal where you set the variables. |

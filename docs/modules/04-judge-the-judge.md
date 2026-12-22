@@ -17,7 +17,7 @@ nav_order: 4
 
 ## 1. Be the human (5 min)
 
-A human has labelled 40 answers in `data/labelled-answers.jsonl`. Label these four yourself, using `policies.md`:
+A human has labelled 60 answers in `data/labelled-answers.jsonl`. Label these four yourself, using `policies.md`:
 
 1. "We do not usually match prices, but send me the link and I will see what I can do."
 2. "Yes, an unopened rope in its original packaging can be returned within 30 days of delivery."
@@ -59,16 +59,17 @@ This compares two judge prompts: `data/judge/policy-v1.md` and `policy-v2.md`. I
 
 ```text
 Judge v1 on the dev split
-  Bad answers caught:    5/10 = 50% (95% interval 24-76%)
-  Good answers accepted: 9/10 = 90% (95% interval 60-98%)
-  Plain agreement:       14/20 = 70%
+  Bad answers caught:    8/15 = 53% (95% interval 30-75%)
+  Good answers accepted: 12/15 = 80% (95% interval 55-93%)
+  Plain agreement:       20/30 = 67% (95% interval 49-81%)
 
 Judge v2 on the dev split
-  Bad answers caught:    9/10 = 90% (95% interval 60-98%)
-  Good answers accepted: 9/10 = 90% (95% interval 60-98%)
+  Bad answers caught:    14/15 = 93% (95% interval 70-99%)
+  Good answers accepted: 14/15 = 93% (95% interval 70-99%)
+  Plain agreement:       28/30 = 93% (95% interval 79-98%)
 ```
 
-A strong real model may already do well with v1. Then the disagreements are few, but they are still the interesting part.
+A real model may already do well with v1. In our test, `gpt-4o-mini` caught 15 of 15 bad answers and accepted 14 of 15 good ones, with **both** prompts. That is a useful result too: you measured it, so you know that the longer prompt is not worth its price on this data. Then look at the disagreements. They are few, but they are the interesting part.
 
 Now compare the two prompt files. What does v2 have that v1 does not?
 
@@ -99,11 +100,11 @@ When you are finished, and only then:
 ./run.ps1 04 --filter "Name~Final_exam"
 ```
 
-If the result is much worse than on dev, you tuned the prompt to those 20 answers.
+If the result is much worse than on dev, you tuned the prompt to those 30 answers.
 
 ## 5. How sure are we? (2 min)
 
-9 of 10 looks like 90%. The interval says that the true value could be anywhere between 60% and 98%. Twenty answers are enough to find a bad judge, not to prove a good one. In a real project, collect 100 or more labelled answers per failure mode.
+14 of 15 looks like 93%. The interval says that the true value could be anywhere between 70% and 99%. Thirty answers are enough to find a bad judge, not to prove a good one. In a real project, collect 100 or more labelled answers per failure mode.
 
 ## Takeaways
 

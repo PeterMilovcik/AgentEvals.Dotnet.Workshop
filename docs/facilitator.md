@@ -37,10 +37,28 @@ Each block is 25 minutes plus a 5-minute break. Running late? Skip the exercises
 | 05 | It passed. Are we done? | "It depends on whether we need any or all." |
 | 06 | 83% instead of 50%. Ship it? | "Not if it breaks what worked." |
 
+## What a real model did
+
+The module pages show scripted output. We also ran the workshop with `gpt-4o-mini` on Azure OpenAI (December 2026), as agent and as judge. Your numbers will differ, even with the same model.
+
+| Prompt | Passed trials (12 tasks × 5) | Typical failure |
+|---|---|---|
+| v1 | 37 of 60 (62%) | Refunds a 320 EUR tent, refunds after the deadline |
+| v2 | 39 of 60 (65%) | Escalates simple refunds |
+| v3 | 58 of 60 (97%) | Sometimes thinks that 51 days is more than 60 |
+
+What to point out:
+
+- **v1 and v2 score almost the same, but fail in opposite ways.** The average alone would tell you that nothing changed.
+- **v3 passed the gate**, but `refund-member` failed in 2 of 5 trials. One green run does not prove much.
+- **Module 04:** both judge prompts caught 15 of 15 bad dev answers. In the final check, v2 caught 15 of 15 and accepted 13 of 15 good ones.
+- **Module 03:** the judge also made mistakes. For example, it failed a correct order status because no delivery date was given. This leads straight into module 04.
+- **A true story:** while preparing v3 we "improved" its wording. It sounded clearer, and it dropped from about 95% to 73%. Only the repeated trials showed it, so we went back.
+
 ## If something goes wrong
 
 - **The real model makes no mistakes with v1.** Good models may handle many tasks correctly. Use a smaller model for the agent, or switch to scripted mode for modules 05 and 06. Modules 02 and 04 use recorded data and always have something to find.
-- **Rate limits or no network.** Set `EVALS_PROVIDER=scripted` and continue. The output then matches the module pages.
+- **Rate limits or no network.** Five of our runs at the same time were enough to hit the token limit of one small deployment. For a group, use several deployments or let people work in pairs. Otherwise set `EVALS_PROVIDER=scripted` and continue. The output then matches the module pages.
 - **Somebody falls behind.** Every module runs on its own. They can join at the next one.
 
 ## Scripted mode

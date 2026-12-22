@@ -38,6 +38,8 @@ refund-harness  -----    False       False
 
 `refund-member` is the interesting one. Run it once, and you may conclude either that it works or that it is broken. Both conclusions would be wrong. The order of `+` and `-` can change between runs.
 
+With a real model the pattern is similar, but other tasks may be unstable. `gpt-4o-mini` refunded the 320 EUR tent in every trial, and handled the opened harness correctly almost every time.
+
 ## 2. any or all? (5 min)
 
 - **any passed** (pass@k): at least one of the trials worked.

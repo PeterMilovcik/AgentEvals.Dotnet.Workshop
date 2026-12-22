@@ -36,14 +36,16 @@ public sealed class AgentTrialsTests
         var chat = new ChatConfiguration(await Models.JudgeAsync());
 
         TestContext.Out.WriteLine($"{"case",-16}{"tool calls ok",-15}{"outcome ok",-12}tools");
-        foreach (var (task, _, run) in await Runner.RunAsync(await Models.AgentAsync(), PromptVersion, RefundCases))
+        var runs = await Runner.RunAsync(await Models.AgentAsync(), PromptVersion, RefundCases);
+        var verdicts = await Runner.MapAsync(runs, async r =>
         {
-            string judged = "no calls";
-            if (run.ToolCalls.Any())
-            {
-                var result = await evaluator.EvaluateAsync(run.Messages, run.Response, chat, [context]);
-                judged = result.Get<BooleanMetric>(ToolCallAccuracyEvaluator.ToolCallAccuracyMetricName).Value?.ToString() ?? "no verdict";
-            }
+            if (!r.Run.ToolCalls.Any()) return "no calls";
+            var result = await evaluator.EvaluateAsync(r.Run.Messages, r.Run.Response, chat, [context]);
+            return result.Get<BooleanMetric>(ToolCallAccuracyEvaluator.ToolCallAccuracyMetricName).Value?.ToString() ?? "no verdict";
+        });
+
+        foreach (var ((task, _, run), judged) in runs.Zip(verdicts))
+        {
             TestContext.Out.WriteLine($"{task.Id,-16}{judged,-15}{CaseGrader.Outcome(task, run).Passed,-12}"
                 + string.Join(" > ", run.ToolCalls.Select(c => c.Name)));
         }

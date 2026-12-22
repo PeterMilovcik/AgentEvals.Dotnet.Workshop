@@ -43,7 +43,8 @@ public sealed class Shop
     public string LookupOrder([Description("Order number, for example T-1234")] string orderId)
     {
         if (!orders.TryGetValue(orderId, out var o)) return $"Order {orderId} not found.";
-        string delivery = o.Delivered is { } day ? $"delivered {day:yyyy-MM-dd}" : "in transit, not delivered yet";
+        // Do the date arithmetic here. Language models are unreliable at counting days.
+        string delivery = o.Delivered is { } day ? $"delivered {day:yyyy-MM-dd} ({Today.DayNumber - day.DayNumber} days ago)" : "in transit, not delivered yet";
         return string.Create(CultureInfo.InvariantCulture,
             $"{o.Id}: {o.Item}, {o.Price:0.00} EUR, {delivery}, TrailClub member: {YesNo(o.Member)}, opened: {YesNo(o.Opened)}");
     }

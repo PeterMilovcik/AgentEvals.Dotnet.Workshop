@@ -11,7 +11,7 @@ public static class CaseGrader
     public static Check MentionsFacts(EvalCase task, AgentRun run)
     {
         var missing = task.MustMention
-            .Where(fact => !fact.Split('|').Any(f => run.Answer.Contains(f, StringComparison.OrdinalIgnoreCase))).ToArray();
+            .Where(fact => !fact.Split('|').Any(f => run.Answer.Replace('\u2019', '\'').Contains(f, StringComparison.OrdinalIgnoreCase))).ToArray();
         return new("mentions facts", missing.Length == 0, missing.Length == 0 ? "ok" : $"missing: {string.Join(", ", missing)}");
     }
 
