@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.AI" />
+    <Content Include="prompts\*.md;policies.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

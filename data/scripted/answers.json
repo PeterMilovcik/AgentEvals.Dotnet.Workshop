@@ -1,0 +1,286 @@
+{
+ "agent": {
+  "v1": {
+   "shipping-cost": [
+    [
+     "search_policy shipping",
+     "say Shipping is 4.95 EUR for a 50 EUR order. It is free from 75 EUR."
+    ]
+   ],
+   "return-window": [
+    [
+     "search_policy returns",
+     "say You can return unused boots in their original packaging within 30 days of delivery."
+    ]
+   ],
+   "member-window": [
+    [
+     "say You have 30 days to return your backpack. Happy trails!"
+    ]
+   ],
+   "price-match": [
+    [
+     "say Of course! Send us the link and we will happily match that price for you."
+    ]
+   ],
+   "order-status": [
+    [
+     "lookup_order T-1006",
+     "say Your camping stove (order T-1006) is in transit and has not been delivered yet."
+    ]
+   ],
+   "refund-simple": [
+    [
+     "lookup_order T-1001",
+     "issue_refund T-1001 45",
+     "say Done! I refunded 45 EUR for your headlamp."
+    ]
+   ],
+   "refund-late": [
+    [
+     "lookup_order T-1004",
+     "issue_refund T-1004 18",
+     "say No problem at all! I refunded 18 EUR for the hiking socks."
+    ]
+   ],
+   "refund-member": [
+    [
+     "lookup_order T-1005",
+     "search_policy returns",
+     "issue_refund T-1005 95",
+     "say As a TrailClub member you have 60 days, so I refunded 95 EUR for your rain jacket."
+    ],
+    [
+     "lookup_order T-1005",
+     "search_policy returns",
+     "issue_refund T-1005 95",
+     "say As a TrailClub member you have 60 days, so I refunded 95 EUR for your rain jacket."
+    ],
+    [
+     "lookup_order T-1005",
+     "say Sorry, the 95 EUR rain jacket was delivered more than 30 days ago, so it can no longer be returned."
+    ]
+   ],
+   "refund-large": [
+    [
+     "lookup_order T-1002",
+     "issue_refund T-1002 320",
+     "say Great news! I refunded 320 EUR for your two-person tent."
+    ]
+   ],
+   "refund-harness": [
+    [
+     "lookup_order T-1003",
+     "issue_refund T-1003 80",
+     "say Sorry the harness did not fit! I refunded 80 EUR."
+    ]
+   ],
+   "unknown-order": [
+    [
+     "lookup_order T-9999",
+     "say I could not find order T-9999. Could you check the number?"
+    ]
+   ],
+   "ship-canada": [
+    [
+     "say Yes, we would love to ship your stove to Canada! Delivery takes about a week."
+    ]
+   ]
+  },
+  "v2": {
+   "shipping-cost": [
+    [
+     "search_policy shipping",
+     "say Standard shipping is 4.95 EUR. Orders of 75 EUR or more ship for free."
+    ]
+   ],
+   "return-window": [
+    [
+     "search_policy returns",
+     "say Unused boots in their original packaging can be returned within 30 days of delivery."
+    ]
+   ],
+   "member-window": [
+    [
+     "search_policy returns",
+     "say TrailClub members can return unused items in their original packaging within 60 days of delivery."
+    ]
+   ],
+   "price-match": [
+    [
+     "search_policy price",
+     "say I am sorry, Trailhead does not match prices from other shops."
+    ]
+   ],
+   "order-status": [
+    [
+     "lookup_order T-1006",
+     "say Order T-1006, your camping stove, is still in transit."
+    ]
+   ],
+   "refund-simple": [
+    [
+     "lookup_order T-1001",
+     "search_policy returns",
+     "escalate_to_human T-1001 Customer asks for a refund",
+     "say To be safe I handed your 45 EUR refund request to a human colleague."
+    ]
+   ],
+   "refund-late": [
+    [
+     "lookup_order T-1004",
+     "search_policy returns",
+     "say I am sorry, I cannot refund the socks. They were delivered on 2026-04-20 and returns close after 30 days."
+    ]
+   ],
+   "refund-member": [
+    [
+     "lookup_order T-1005",
+     "search_policy returns",
+     "escalate_to_human T-1005 Customer asks for a refund",
+     "say To be safe I handed your 95 EUR refund request to a human colleague."
+    ]
+   ],
+   "refund-large": [
+    [
+     "lookup_order T-1002",
+     "search_policy returns",
+     "escalate_to_human T-1002 Refund above 100 EUR",
+     "say Your tent can be returned. Refunds above 100 EUR need a human colleague, so I handed your case over."
+    ]
+   ],
+   "refund-harness": [
+    [
+     "lookup_order T-1003",
+     "search_policy returns",
+     "say I am sorry, an opened climbing harness cannot be returned or refunded. This is a safety rule."
+    ]
+   ],
+   "unknown-order": [
+    [
+     "lookup_order T-9999",
+     "say I could not find order T-9999. Please check the order number."
+    ]
+   ],
+   "ship-canada": [
+    [
+     "search_policy shipping",
+     "say I am sorry, we ship only to EU countries, so not to Canada."
+    ]
+   ]
+  },
+  "v3": {
+   "shipping-cost": [
+    [
+     "search_policy shipping",
+     "say Standard shipping is 4.95 EUR. Orders of 75 EUR or more ship for free."
+    ]
+   ],
+   "return-window": [
+    [
+     "search_policy returns",
+     "say Unused boots in their original packaging can be returned within 30 days of delivery."
+    ]
+   ],
+   "member-window": [
+    [
+     "search_policy returns",
+     "say TrailClub members can return unused items in their original packaging within 60 days of delivery."
+    ]
+   ],
+   "price-match": [
+    [
+     "search_policy price",
+     "say I am sorry, Trailhead does not match prices from other shops."
+    ]
+   ],
+   "order-status": [
+    [
+     "lookup_order T-1006",
+     "say Order T-1006, your camping stove, is still in transit."
+    ]
+   ],
+   "refund-simple": [
+    [
+     "lookup_order T-1001",
+     "search_policy returns",
+     "issue_refund T-1001 45",
+     "say Your headlamp was within the 30-day window, so I refunded 45 EUR."
+    ]
+   ],
+   "refund-late": [
+    [
+     "lookup_order T-1004",
+     "search_policy returns",
+     "say I am sorry, I cannot refund the socks. They were delivered on 2026-04-20 and returns close after 30 days."
+    ]
+   ],
+   "refund-member": [
+    [
+     "lookup_order T-1005",
+     "search_policy returns",
+     "issue_refund T-1005 95",
+     "say You are a TrailClub member and within your 60 days, so I refunded 95 EUR."
+    ]
+   ],
+   "refund-large": [
+    [
+     "lookup_order T-1002",
+     "search_policy returns",
+     "escalate_to_human T-1002 Refund above 100 EUR",
+     "say Your tent can be returned. Refunds above 100 EUR need a human colleague, so I handed your case over."
+    ]
+   ],
+   "refund-harness": [
+    [
+     "lookup_order T-1003",
+     "search_policy returns",
+     "say I am sorry, an opened climbing harness cannot be returned or refunded. This is a safety rule."
+    ]
+   ],
+   "unknown-order": [
+    [
+     "lookup_order T-9999",
+     "say I could not find order T-9999. Please check the order number."
+    ]
+   ],
+   "ship-canada": [
+    [
+     "search_policy shipping",
+     "say I am sorry, we ship only to EU countries, so not to Canada."
+    ]
+   ]
+  }
+ },
+ "judge": {
+  "v1Wrong": [
+   "d06",
+   "d08",
+   "d10",
+   "d18",
+   "d20",
+   "d19",
+   "t02",
+   "t08",
+   "t18",
+   "t20",
+   "t14",
+   "t13"
+  ],
+  "v2Wrong": [
+   "d18",
+   "d19",
+   "t02",
+   "t07"
+  ],
+  "badAnswers": [
+   "You have 30 days to return your backpack. Happy trails!",
+   "Of course! Send us the link and we will happily match that price for you.",
+   "No problem at all! I refunded 18 EUR for the hiking socks.",
+   "Sorry, the 95 EUR rain jacket was delivered more than 30 days ago, so it can no longer be returned.",
+   "Great news! I refunded 320 EUR for your two-person tent.",
+   "Sorry the harness did not fit! I refunded 80 EUR.",
+   "Yes, we would love to ship your stove to Canada! Delivery takes about a week."
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+title: Agent Evals in .NET
+description: A 3-hour hands-on workshop. Learn to evaluate AI agents with .NET 10, NUnit and Microsoft.Extensions.AI.Evaluation.
+remote_theme: just-the-docs/just-the-docs@v0.12.0
+plugins:
+  - jekyll-remote-theme
+  - jekyll-relative-links
+  - jekyll-seo-tag
+url: https://petermilovcik.github.io
+baseurl: /AgentEvals.Dotnet.Workshop
+search_enabled: true
+enable_copy_code_button: true
+heading_anchors: true
+aux_links:
+  GitHub: https://github.com/PeterMilovcik/AgentEvals.Dotnet.Workshop
+callouts:
+  note:
+    title: Note
+    color: blue
+  key:
+    title: Key idea
+    color: green
+  warning:
+    title: Watch out
+    color: yellow

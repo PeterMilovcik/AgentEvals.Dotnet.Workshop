@@ -1,0 +1,54 @@
+name: Evals
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      live:
+        description: Use the real model from the repository secrets (costs money)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  release-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EVALS_PROVIDER: ${{ inputs.live && 'azure' || 'scripted' }}
+      CANDIDATE: v3 # the prompt version you want to release
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: dotnet build AgentEvals.slnx --nologo
+
+      # The gate: every task in the regression suite has to pass.
+      - name: Regression suite
+        run: ./run.sh 06 --no-build --filter "Category=Regression"
+        env:
+          AZURE_OPENAI_ENDPOINT: ${{ inputs.live && secrets.AZURE_OPENAI_ENDPOINT || '' }}
+          AZURE_OPENAI_API_KEY: ${{ inputs.live && secrets.AZURE_OPENAI_API_KEY || '' }}
+          AZURE_OPENAI_DEPLOYMENT: ${{ inputs.live && secrets.AZURE_OPENAI_DEPLOYMENT || '' }}
+
+      # Keeps the workshop itself working. These modules only use recorded or scripted data here.
+      - name: Workshop modules in scripted mode
+        env:
+          EVALS_PROVIDER: scripted
+        run: |
+          ./run.sh 00
+          ./run.sh 02 --no-build
+          ./run.sh 03 --no-build
+          ./run.sh 04 --no-build --filter "Name~v2"
+          ./run.sh 05 --no-build
+          dotnet tool restore
+          dotnet aieval report --path modules/03_LlmJudge/bin/Debug/net10.0/eval-results --output report.html
+      - uses: actions/upload-artifact@v7
+        with:
+          name: eval-report
+          path: report.html

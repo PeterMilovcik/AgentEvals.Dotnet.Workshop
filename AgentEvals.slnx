@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/modules/">
+    <Project Path="modules/00_Preflight/00_Preflight.csproj" />
+    <Project Path="modules/01_FirstEval/01_FirstEval.csproj" />
+    <Project Path="modules/02_ErrorAnalysis/02_ErrorAnalysis.csproj" />
+    <Project Path="modules/03_LlmJudge/03_LlmJudge.csproj" />
+    <Project Path="modules/04_JudgeTheJudge/04_JudgeTheJudge.csproj" />
+    <Project Path="modules/05_AgentTrials/05_AgentTrials.csproj" />
+    <Project Path="modules/06_ReleaseGate/06_ReleaseGate.csproj" />
+    <Project Path="modules/Common/Common.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Trailhead.Support/Trailhead.Support.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Annotate/Annotate.csproj" />
+  </Folder>
+</Solution>
