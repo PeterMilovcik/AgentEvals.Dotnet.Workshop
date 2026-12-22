@@ -12,7 +12,7 @@ You know how to test code: same input, same output, `Assert`. An AI agent breaks
 
 ## What you will do
 
-You get a support agent for *Trailhead*, a fictional outdoor shop. It answers questions, looks up orders and issues refunds. It is friendly, and it is wrong about half of the time. Over six modules you find out where it fails, build graders that catch those failures, check that the graders can be trusted, and stop a bad release.
+You get a support agent for *Trailhead*, a fictional outdoor shop. It answers questions, looks up orders and issues refunds. It is friendly, and it is not always right. How often depends on the model you connect. Over six modules you find out where it fails, build graders that catch those failures, check that the graders can be trusted, and stop a bad release.
 
 | Time | Module | You learn to |
 |---|---|---|
